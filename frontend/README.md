@@ -1,82 +1,117 @@
-# Lightweight React Template for KAVIA
+# Frontend (React)
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+This is the frontend web UI for the project. It is a Create React App (CRA) application.
+
+At the moment, the application renders a simple page with a light/dark theme toggle. It does not yet implement todo CRUD (add/complete/delete) or filtering.
 
 ## Features
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+The current implemented features are:
 
-## Getting Started
+- A single-page React UI rendered by CRA.
+- Light/dark theme toggle that sets the `data-theme` attribute on the root `<html>` element.
+- Basic responsive styling for the theme toggle button.
 
-In the project directory, you can run:
+## Setup
+
+### Prerequisites
+
+You need:
+
+- Node.js (LTS recommended)
+- npm
+
+### Install dependencies
+
+From the `frontend/` directory:
+
+```bash
+npm install
+```
+
+### Run the app (development)
+
+```bash
+npm start
+```
+
+Then open:
+
+- http://localhost:3000
+
+## Available scripts
+
+All scripts are defined in `frontend/package.json`.
 
 ### `npm start`
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Runs the app in development mode using `react-scripts start`.
 
 ### `npm test`
 
-Launches the test runner in interactive watch mode.
+Runs tests using `react-scripts test`.
+
+Note that CRA runs the test runner in watch mode by default.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Builds the app for production to the `build/` folder using `react-scripts build`.
 
-## Customization
+### `npm run eject`
 
-### Colors
+Ejects CRA configuration using `react-scripts eject`. This is generally not reversible.
 
-The main brand colors are defined as CSS variables in `src/App.css`:
+## Usage
 
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
+When the application is running:
+
+1. Use the theme toggle button in the top-right corner of the page to switch between light and dark mode.
+2. The selected theme is applied by updating the `data-theme` attribute on the document root element.
+
+## Environment variables
+
+Create React App only exposes environment variables to the browser bundle when they are prefixed with `REACT_APP_`.
+
+This container defines the following environment variables (as per the `.env` contract for this frontend). The current UI does not necessarily use them yet, but they are documented here so they can be configured consistently across environments.
+
+### API and URL configuration
+
+- `REACT_APP_API_BASE`: Base URL for HTTP API calls if/when the frontend integrates with an API.
+- `REACT_APP_BACKEND_URL`: Backend base URL, if a backend service exists in your deployment.
+- `REACT_APP_FRONTEND_URL`: Public base URL where this frontend is hosted.
+- `REACT_APP_WS_URL`: WebSocket URL, if/when realtime features are added.
+
+### Runtime and build flags
+
+- `REACT_APP_NODE_ENV`: Environment indicator for the frontend build/runtime. (CRA also provides `NODE_ENV` internally, but this documents the container contract.)
+- `REACT_APP_NEXT_TELEMETRY_DISABLED`: Reserved flag typically used to disable Next.js telemetry. This CRA app does not use Next.js, but the variable may be present in shared deployment environments.
+- `REACT_APP_ENABLE_SOURCE_MAPS`: Toggle source map generation/availability depending on your build pipeline.
+
+### Server/hosting configuration
+
+- `REACT_APP_PORT`: Port you intend the frontend to run on in your environment. (CRA development server usually uses `3000` unless overridden.)
+- `REACT_APP_TRUST_PROXY`: Proxy trust configuration for certain hosting setups (typically relevant when the app is behind a reverse proxy).
+
+### Observability and diagnostics
+
+- `REACT_APP_LOG_LEVEL`: Logging verbosity level intended for the frontend’s logging behavior.
+- `REACT_APP_HEALTHCHECK_PATH`: A path intended for health checks (commonly relevant to a hosting platform or reverse proxy).
+
+### Feature management
+
+- `REACT_APP_FEATURE_FLAGS`: Serialized feature flags (format depends on the consuming code, e.g., JSON string) to toggle frontend features.
+- `REACT_APP_EXPERIMENTS_ENABLED`: Boolean-like flag to enable experimental features.
+
+### Example `.env`
+
+```bash
+REACT_APP_API_BASE=http://localhost:8080
+REACT_APP_FRONTEND_URL=http://localhost:3000
+REACT_APP_WS_URL=ws://localhost:8080
+REACT_APP_LOG_LEVEL=info
 ```
 
-### Components
+## Notes
 
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
-
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
-
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- CRA requires the `REACT_APP_` prefix for variables to be available in the browser bundle.
+- Changes to `.env` typically require restarting the dev server (`npm start`) to take effect.
